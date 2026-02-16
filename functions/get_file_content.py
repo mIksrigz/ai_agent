@@ -29,19 +29,3 @@ def get_file_content(working_directory, file_path):
 
 
 
-# os.path.isfile(): Check if a path points to an existing regular file
-# open(): Open a file for reading or writing
-# .read(): Read a text file to a string, optionally specifying a maximum number of characters
-
-
-# os.path.abspath(): Get an absolute path from a relative path
-# os.path.join(): Join two paths together safely (handles slashes)
-# os.path.normpath(): Normalize a path (handles things like ..)
-# os.path.commonpath(): Get the common sub-path shared by multiple paths
-
-
-# os.listdir(): List the contents of a directory
-# os.path.isdir(): Check if a path points to an existing directory
-# os.path.isfile(): Check if a path points to an existing regular file
-# os.path.getsize(): Get the size of a file (in bytes)
-# .join(): Join a list of strings together with a given separator
