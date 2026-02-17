@@ -30,7 +30,6 @@ def write_file(working_directory, file_path, content):
 schema_write_file = types.FunctionDeclaration(
         name="write_file",
         description=f"write provided content to a File in a specified directory relative to the working directory.",
-        required=["file_path", "content"],
         parameters=types.Schema(
             type=types.Type.OBJECT,
             properties={
@@ -43,5 +42,7 @@ schema_write_file = types.FunctionDeclaration(
                     description="content to write to a provided file_path",
                     ),
                 },
+            required=["file_path", "content"],
             ),
         )
+
