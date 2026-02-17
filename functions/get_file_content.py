@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 from config import MAXIMUM_NUMBER_OF_CHARACTER
 
 
@@ -28,4 +29,17 @@ def get_file_content(working_directory, file_path):
 
 
 
-
+schema_get_files_content = types.FunctionDeclaration(
+        name="get_files_content",
+        description=f"Returns content of a File up to {MAXIMUM_NUMBER_OF_CHARACTER} in a specified directory relative to the working directory.",
+        required=["file_path"],
+        parameters=types.Schema(
+            type=types.Type.OBJECT,
+            properties={
+                "file_path": types.Schema(
+                    type=types.Type.STRING,
+                    description="File path to return contents from, relative to the working directory",
+                    ),
+                },
+            ),
+        )
