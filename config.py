@@ -1,2 +1,2 @@
 MAXIMUM_NUMBER_OF_CHARACTER = 10000
-WORKING_DIR = "/calculator"
+WORKING_DIR = "./calculator"
