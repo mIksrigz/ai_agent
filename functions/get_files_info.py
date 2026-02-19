@@ -17,20 +17,23 @@ def get_files_info(working_directory, directory="."):
             return f'Error: "{directory}" is not a directory'
     
         target_dir_ls = os.listdir(target_dir_path)
-        target_dir_ls_info = ""
+        target_dir_dict = {"files": []}
+        # target_dir_ls_info = ""
         for element in target_dir_ls:
             name = element
             element_path = os.path.normpath(os.path.join(target_dir_path, element))
             element_size = os.path.getsize(element_path)
             is_element_dir = os.path.isdir(element_path)
-            element_info = f"{name}: file_size={element_size}, is_dir={is_element_dir}"
-            target_dir_ls_info += element_info + "\n"
+            # element_info = f"{name}: file_size={element_size}, is_dir={is_element_dir}"
+            # target_dir_ls_info += element_info + "\n"
+            target_dir_dict["files"].append({"name": name, "size": element_size, "is_dir": is_element_dir})
+
             
-        log_message = f"Result for {directory if directory != "." else "current"} directory:\n"
-        return log_message + target_dir_ls_info
+        # log_message = f"Result for {directory if directory != "." else "current"} directory:\n"
+        return target_dir_dict 
 
     except Exception as e:
-        return log_message + f"Error: {e}"
+        return f"Error: {e}"
 
 
 
