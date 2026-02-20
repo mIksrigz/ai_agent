@@ -73,7 +73,7 @@ def generate_content(client, messages, verbose):
             print(f"-> {result.parts[0].function_response.response}")
         function_responses.append(result.parts[0])
 
-    messages.append(types.Content(role="tool", parts=function_responses))
+    messages.append(types.Content(role="user", parts=function_responses))
     return False
 
 
