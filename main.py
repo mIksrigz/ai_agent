@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 
 from prompts import system_prompt
+from config import MAX_ITERATIONS
 from functions.call_function import available_functions, call_function
 
 def main():
@@ -24,14 +25,16 @@ def main():
     messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
     if args.verbose:
         print(f"User prompt: {args.user_prompt}\n")
-        # print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-        # print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
     
     finished = False
-    for _ in range(20):
-        finished = generate_content(client, messages, args.verbose)
-        if finished:
-            break
+    for _ in range(MAX_ITERATIONS):
+        try:
+            finished = generate_content(client, messages, args.verbose)
+            if finished:
+                break
+        except Exception as e:
+            print(f"Error: {e}")
+
     if not finished:
         print(f"agent couldn't finish job in 20 steps")
         sys.exit(1)
@@ -49,6 +52,10 @@ def generate_content(client, messages, verbose):
             )
     if response.usage_metadata == None:
         raise RuntimeError("failed to fetch metadata")
+    if verbose:
+        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
+        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+
     if response.candidates:
         for candidate in response.candidates:
             messages.append(candidate.content)

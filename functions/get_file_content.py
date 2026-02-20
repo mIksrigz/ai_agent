@@ -16,7 +16,7 @@ def get_file_content(working_directory, file_path):
             return f'Error: File not found or is not a regular file: "{file_path}"'
 
         file_content = ""
-        with open(target_file_path) as f:
+        with open(target_file_path, "r") as f:
             read_data = f.read(MAXIMUM_NUMBER_OF_CHARACTER)
             file_content += read_data
             if f.read(1):
@@ -37,7 +37,7 @@ schema_get_file_content = types.FunctionDeclaration(
             properties={
                 "file_path": types.Schema(
                     type=types.Type.STRING,
-                    description="File path to return contents from, relative to the working directory",
+                    description="File path to read contents from, relative to the working directory",
                     ),
                 },
             required=["file_path"],
